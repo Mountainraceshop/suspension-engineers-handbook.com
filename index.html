@@ -23,8 +23,8 @@
         <nav class="nav">
           <a href="#formats">Formats</a>
           <a href="#inside">What's Inside</a>
-          <a href="#faq">FAQ</a>
           <a href="#buy" class="nav-cta">Buy Now</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </div>
     </header>
@@ -41,8 +41,8 @@
             </p>
 
             <div class="hero-actions">
-              <a id="pdf-link" href="#" class="btn btn-primary" aria-disabled="true">Buy PDF Download</a>
-              <a id="pod-link" href="#" class="btn btn-secondary" aria-disabled="true">Order Hardcopy (POD)</a>
+              <a id="pdf-link" class="btn btn-primary" aria-disabled="true" tabindex="-1">Buy PDF Download</a>
+              <a id="pod-link" class="btn btn-secondary" aria-disabled="true" tabindex="-1">Order Hardcopy (POD)</a>
             </div>
 
             <p class="link-note">
@@ -79,7 +79,7 @@
                 <li>Read on phone, tablet, or desktop</li>
                 <li>Searchable and easy to reference</li>
               </ul>
-              <a id="pdf-link-card" href="#" class="btn btn-primary full" aria-disabled="true">Buy PDF</a>
+              <a id="pdf-link-card" class="btn btn-primary full" aria-disabled="true" tabindex="-1">Buy PDF</a>
             </article>
 
             <article class="card">
@@ -90,7 +90,7 @@
                 <li>Ships to your address after ordering</li>
                 <li>Perfect for desk-side use and annotation</li>
               </ul>
-              <a id="pod-link-card" href="#" class="btn btn-secondary full" aria-disabled="true">Order Hardcopy</a>
+              <a id="pod-link-card" class="btn btn-secondary full" aria-disabled="true" tabindex="-1">Order Hardcopy</a>
             </article>
           </div>
         </div>
@@ -128,8 +128,8 @@
             or place a print-on-demand hardcopy order.
           </p>
           <div class="hero-actions">
-            <a id="pdf-link-cta" href="#" class="btn btn-primary" aria-disabled="true">Get the PDF</a>
-            <a id="pod-link-cta" href="#" class="btn btn-secondary" aria-disabled="true">Get Hardcopy</a>
+            <a id="pdf-link-cta" class="btn btn-primary" aria-disabled="true" tabindex="-1">Get the PDF</a>
+            <a id="pod-link-cta" class="btn btn-secondary" aria-disabled="true" tabindex="-1">Get Hardcopy</a>
           </div>
         </div>
       </section>
@@ -173,7 +173,13 @@
         const element = document.querySelector(selector);
         if (!element) return;
         const isLive = Boolean(url && url !== "#");
-        element.href = url || "#";
+        if (isLive) {
+          element.href = url;
+          element.removeAttribute("tabindex");
+        } else {
+          element.removeAttribute("href");
+          element.setAttribute("tabindex", "-1");
+        }
         element.setAttribute("aria-disabled", String(!isLive));
         element.classList.toggle("disabled", !isLive);
       }
