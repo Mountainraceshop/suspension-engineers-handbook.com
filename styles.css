@@ -169,7 +169,6 @@ h1 {
 .btn.disabled,
 .btn[aria-disabled="true"] {
   opacity: 0.6;
-  pointer-events: none;
   cursor: not-allowed;
   box-shadow: none !important;
 }
